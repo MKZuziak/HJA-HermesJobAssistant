@@ -67,8 +67,8 @@ Wall-clock times are in `HJA_TIMEZONE`.
 | Host path | Container path | Contents | In git |
 |---|---|---|---|
 | repo `agent/` | `/opt/hja` (ro) | prompts, skills, `SOUL.md`, helper scripts | yes |
-| `~/scout/materials` | `/opt/data/materials` (ro) | CV, past applications, `criteria.md`, `sources.md`, `calls.md`, `radar.json`, `guides/` | no |
-| `~/scout/out` | `/opt/data/scout` | `drafts/`, `briefs/`, `plans/`, `radar/`, `mobility/`, `applications.md`, `debriefs.md`, `preferences.md`, `seen.md` | no |
+| `~/scout/materials` | `/opt/data/materials` (ro) | CV, past applications, `criteria.md`, `radar.json`, `guides/` | no |
+| `~/scout/out` | `/opt/data/scout` | `sources.md`, `calls.md` (you and the agent; the agent only adds, with a change log), `drafts/`, `briefs/`, `plans/`, `radar/`, `mobility/`, `outbox/`, `applications.md`, `debriefs.md`, `preferences.md`, `seen.md` | no |
 | `~/.hermes` | `/opt/data` | Hermes config, `.env` secrets, skills, memory, sessions, cron state, Claude login | no |
 | repo `.env`, `secrets.env` | — | dashboard password, UID/GID, image tag; API keys before `make configure` | no (gitignored) |
 
@@ -91,7 +91,7 @@ Hermes runs as **your** UID (`HERMES_UID`/`HERMES_GID`, set by `make init`), so 
 | No outbound actions: `SOUL.md`, the skills and the prompts forbid sending, submitting or paying, and no mail-sending credentials exist | The agent acting on your behalf |
 | Terminal and code-execution toolsets disabled on `cli`, `telegram` and `cron` (`make configure`) | Arbitrary command execution, e.g. after a prompt injection |
 | Web pages, emails, abstracts and script output explicitly treated as data | Prompt injection through listings or alert emails |
-| Materials and repo assets mounted read-only | The agent altering your CV, criteria, prompts or its own rules |
+| Materials and repo assets mounted read-only; the agent may only *add* to the two source lists, with a change log | The agent altering your CV, criteria, prompts or its own rules; silent changes to what it searches |
 | No SMTP anywhere: the mailbox is IMAP-only, drafts are appended, nothing can send (a unit test checks no script imports `smtplib`) | The agent emailing anyone, e.g. after an injected instruction |
 | Mailbox read by a script, not by the agent; `SCOUT_IMAP_*` instead of `EMAIL_*` | Emails becoming instructions via Hermes' email gateway |
 | `TELEGRAM_ALLOWED_USERS` | Strangers using your bot |
