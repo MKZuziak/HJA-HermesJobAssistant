@@ -23,7 +23,7 @@ make init
 The agent reads **only `~/scout/materials/`**. The repo's `templates/` folder is just the starting point `make init` copies from, once; editing it afterwards changes nothing, and anything you put there can be committed and published. Keep your real files in `~/scout/materials/`:
 
 - Your CV: `.tex` and/or `.pdf`. Subfolders are fine.
-- Past applications or cover letters (optional, recommended): the profile learns your writing style from them.
+- `samples/` (optional, recommended): 3 to 10 pieces you wrote yourself (cover letters, emails, research statements), about 3000 words in total. `make voice` builds your `my-voice` skill from them. If it is empty, other prose in materials is used instead (never the CV or criteria).
 - `criteria.md`: who you are, topics, roles, location priority, hard exclusions, scoring rubric and thresholds.
 - `guides/` (optional): CV and application guides the career advisor should follow.
 - `radar.json`: arXiv queries and categories for the research radar, and your OpenAlex author ID for citation tracking (find it by searching your name on openalex.org; it starts with `A`).
@@ -80,8 +80,9 @@ which runs, in order:
 |---|---|
 | `make configure` | Writes `secrets.env` into Hermes' `.env` (update-in-place), sets search/extract backends, quiet Telegram output, cron behaviour, and disables terminal and code execution |
 | `make restart` | Loads the new settings |
-| `make install` | Installs the shipped skills, the `fetch_alerts.py` and `research_radar.py` scripts, and `SOUL.md` |
+| `make install` | Installs the shipped skills, the helper scripts (`fetch_alerts.py`, `research_radar.py`, `style_stats.py`, mail scripts) and `SOUL.md` |
 | `make profile` | Has the agent build the `scout-profile` skill from your materials |
+| `make voice` | Measures your writing samples (`style_stats.py` → `~/scout/out/voice/stats.md`) and has the agent build the `my-voice` skill |
 | `make jobs` | Creates (or updates) all scheduled jobs: `scout`, `deadlines`, `radar`, `calls`, `brief`, `strategy`, `mobility` |
 
 All of them are safe to re-run.

@@ -12,7 +12,7 @@ EXEC    := docker exec -u hermes hermes
 EXEC_IT := docker exec -it -u hermes hermes
 
 .PHONY: help init build up down restart ps logs shell wizard login configure install \
-        profile jobs run brief strategy radar calls mobility status bootstrap backup update lint
+        profile voice jobs run brief strategy radar calls mobility status bootstrap backup update lint
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -65,10 +65,15 @@ install: ## Install repo skills, cron script and SOUL.md into Hermes
 profile: ## Build the scout-profile skill from your materials
 	$(EXEC) hermes chat -Q --query-file /opt/hja/prompts/build-profile.md
 
+voice: ## Measure your writing samples and (re)build the my-voice skill
+	docker exec -u hermes hermes sh -c 'mkdir -p /opt/data/scout/voice && python3 /opt/data/scripts/style_stats.py > /opt/data/scout/voice/stats.md'
+	docker exec -u hermes hermes head -20 /opt/data/scout/voice/stats.md
+	$(EXEC) hermes chat -Q --query-file /opt/hja/prompts/build-voice.md
+
 jobs: ## Create or update the scheduled jobs (idempotent)
 	docker exec -u hermes -e HJA_TIMEZONE="$(or $(HJA_TIMEZONE),UTC)" hermes sh /opt/hja/scripts/jobs.sh
 
-bootstrap: configure restart install profile jobs ## configure, restart, install, profile, jobs
+bootstrap: configure restart install profile voice jobs ## configure, restart, install, profile, voice, jobs
 
 # --- Operations ------------------------------------------------------------
 

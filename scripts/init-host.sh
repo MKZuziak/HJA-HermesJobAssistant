@@ -20,7 +20,7 @@ say() { printf '  %-10s %s\n' "$1" "$2"; }
 
 echo "Folders"
 mkdir -p "$HERMES_DATA" "$SCOUT_MATERIALS" "$SCOUT_OUT/drafts" "$SCOUT_OUT/briefs" "$SCOUT_OUT/plans" \
-  "$SCOUT_OUT/radar/digests" "$SCOUT_OUT/mobility" "$SCOUT_OUT/outbox/done"
+  "$SCOUT_OUT/radar/digests" "$SCOUT_OUT/mobility" "$SCOUT_OUT/outbox/done" "$SCOUT_OUT/voice"
 say "state" "$HERMES_DATA"
 say "materials" "$SCOUT_MATERIALS"
 say "output" "$SCOUT_OUT"
@@ -45,7 +45,7 @@ copy_new "$REPO/templates/materials" "$SCOUT_MATERIALS"
 copy_new "$REPO/templates/out" "$SCOUT_OUT"
 find "$SCOUT_MATERIALS" -type d -exec chmod 755 {} +
 find "$SCOUT_MATERIALS" -type f -exec chmod 644 {} +
-say "copied" "criteria.md, radar.json, guides/ → materials; sources.md, calls.md, applications.md, seen.md, preferences.md, debriefs.md → output"
+say "copied" "criteria.md, radar.json, guides/, samples/ → materials; sources.md, calls.md, applications.md, seen.md, preferences.md, debriefs.md → output"
 
 echo "Config files"
 if [ ! -f "$REPO/.env" ]; then

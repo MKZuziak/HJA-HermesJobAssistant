@@ -9,6 +9,7 @@
 | Market brief now | `make brief` |
 | Three-month plan now | `make strategy` |
 | Research radar / calls radar / mobility check now | `make radar` · `make calls` · `make mobility` |
+| Rebuild the my-voice skill | `make voice` |
 | Dashboard | http://localhost:9119, user `admin`, password `DASH_PASS` in `.env` |
 | Shell in the container | `make shell` |
 | Stop / start | `make down` / `make up` |
