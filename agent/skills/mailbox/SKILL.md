@@ -1,14 +1,14 @@
 ---
 name: mailbox
 description: "Drafts-only control of the dedicated scout mailbox: write email drafts for the user, handle alert emails, confirm alert subscriptions."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Job Assistant
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [Email, Drafts, Gmail, Alerts, Applications]
-    related_skills: [scout-tracker, scout-profile]
+    related_skills: [scout-tracker, scout-profile, my-voice]
 ---
 
 # Mailbox
@@ -37,7 +37,7 @@ Attach: cv/<CV file>.pdf, drafts/<slug>/<file>
 
 - Allowed headers: `To`, `Cc` (optional), `Subject`, `Attach` (optional), `In-Reply-To` (optional). There is no `Bcc`.
 - `Attach` paths are relative to the materials folder (e.g. `cv/My_CV.pdf`) or start with `drafts/` (the drafts folder). Nothing else can be attached. Prefer PDFs; if only a `.md` cover letter exists, put its text in the body instead of attaching it.
-- Body: plain text, in the user's writing style (scout-profile), concise, with no placeholders left unfilled. If something is unknown (e.g. a contact name), use a neutral form ("Dear Hiring Committee").
+- Body: plain text, following the my-voice skill (load it if it exists), concise, with no placeholders left unfilled. If something is unknown (e.g. a contact name), use a neutral form ("Dear Hiring Committee").
 - Tell the user the subject and recipient, and that it will appear in Drafts shortly.
 
 ### Who you may address

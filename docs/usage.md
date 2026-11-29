@@ -86,6 +86,16 @@ With a scout mailbox configured ([setup](setup.md#optional-scout-mailbox-drafts-
 - **Drafts**: ask for an email, or say `apply <slug>` for an opening that asks for applications by email. The agent writes the draft (with your CV attached when relevant), and within 5 minutes it is in the mailbox's Drafts folder with a Telegram note. Open it, edit, send.
 - **Nothing is ever sent by the agent.** There is no SMTP in this setup at all, so it isn't a rule the agent could break; the capability doesn't exist.
 
+## Your voice
+
+Everything the agent writes in your name (cover letters, application emails, replies, rewritten CV bullets) follows the `my-voice` skill, built by `make voice` from `~/scout/materials/samples/`:
+
+1. `style_stats.py` measures the samples: sentence and paragraph length, I/we balance, passive voice, punctuation, British or American spelling, hedges, intensifiers, cover-letter clichés and typical openers. The report is in `~/scout/out/voice/stats.md`.
+2. The agent reads the report and every sample (PDFs and Word files too) and writes the skill: your voice in one paragraph, the measured targets as rules, structure per genre, how you tell your research story, words to use and avoid, short paraphrased examples, and a self-check it runs on every draft.
+3. Correct it in Telegram: *"voice: never start with 'I am writing to'"*. Corrections go to the skill's *Learned corrections* section, which survives rebuilds.
+
+Add samples and run `make voice` again at any time. Check the result in `~/.hermes/skills/hja/my-voice/SKILL.md`. The agent never copies sentences from the samples into drafts.
+
 ## Teaching it
 
 The model doesn't change. Hermes improves by writing things down, and scheduled runs start fresh, so **feedback only sticks once it is in a skill**:
@@ -100,7 +110,8 @@ Changes to `criteria.md` work the same way: edit the file, then run `make profil
 
 | Change | How |
 |---|---|
-| Criteria, CV, writing samples | Edit `~/scout/materials/`, then `make profile`. |
+| Criteria, CV | Edit `~/scout/materials/`, then `make profile`. |
+| Writing samples | Add to `~/scout/materials/samples/`, then `make voice`. |
 | Sites and queries | Edit `~/scout/out/sources.md`. Picked up on the next run. The agent may add entries too; see its *Change log* at the bottom. |
 | Radar queries, citation tracking | Edit `~/scout/materials/radar.json`. |
 | Calls sources | Edit `~/scout/out/calls.md` (same rules as `sources.md`). |

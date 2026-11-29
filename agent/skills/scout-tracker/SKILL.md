@@ -1,14 +1,14 @@
 ---
 name: scout-tracker
 description: "Track job and grant applications in a markdown table: add links, draft materials, update statuses, summarise."
-version: 1.3.0
+version: 1.4.0
 author: Hermes Job Assistant
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [Jobs, Applications, Tracker, Career]
-    related_skills: [scout-profile, career-advisor, strategist, mailbox]
+    related_skills: [scout-profile, career-advisor, strategist, mailbox, my-voice]
 ---
 
 # Scout Tracker
@@ -40,7 +40,7 @@ Keeps the user's job and grant search in one table: `/opt/data/scout/application
 2. Score it with the scout-profile rubric.
 3. If the link is already in the table, report the existing row instead of adding a duplicate.
 4. Otherwise add one row: today's date, role, institution, location, deadline, score, status `found`, `[slug]` plus a one-line fit reason, link.
-5. If the score is 60 or higher, or the user said "draft": write `cover_letter.md` and `checklist.md` to `/opt/data/scout/drafts/<slug>/` following scout-profile's cover-letter rules, and set the status to `drafting`.
+5. If the score is 60 or higher, or the user said "draft": write `cover_letter.md` and `checklist.md` to `/opt/data/scout/drafts/<slug>/` following scout-profile's cover-letter content rules and the my-voice skill (load it if it exists), and set the status to `drafting`.
 6. Reply with the row and the drafts folder.
 
 ### `apply <slug>` / `skip <slug>`

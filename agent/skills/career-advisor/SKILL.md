@@ -1,14 +1,14 @@
 ---
 name: career-advisor
 description: "Career coaching for a research job search: weekly market brief, CV tailoring notes per application, honest progress reviews."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Job Assistant
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [Career, Jobs, CV, Coaching, Research]
-    related_skills: [scout-profile, scout-tracker]
+    related_skills: [scout-profile, scout-tracker, my-voice]
 ---
 
 # Career Advisor
@@ -26,7 +26,8 @@ Guides the user through their research job search: what the market is doing, whe
 
 | Source | Path | Use |
 |---|---|---|
-| Profile | scout-profile skill | Who the user is, eligibility, rubric, writing style |
+| Profile | scout-profile skill | Who the user is, eligibility, rubric |
+| Voice | my-voice skill (if present) | How the user writes; follow it for any rewritten text |
 | Criteria | `/opt/data/materials/criteria.md` | Topics, roles, location priority, exclusions |
 | CV | `/opt/data/materials/` (`.tex` preferred over `.pdf`) | The only source of facts about the user |
 | Guides | `/opt/data/materials/guides/` | The user's own CV and application guides; follow them over general advice |
