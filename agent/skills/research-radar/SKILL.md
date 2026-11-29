@@ -1,7 +1,7 @@
 ---
 name: research-radar
 description: "Daily research radar: new papers in the user's field, citations of their work, and labs worth watching."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Job Assistant
 license: MIT
 platforms: [linux, macos, windows]
@@ -40,7 +40,7 @@ Keeps the user aware of their research field: new work that overlaps theirs, who
    ```
    | Lab / PI | Institution | Country | Papers seen | Last seen | Why relevant |
    ```
-4. **Suggestions**: if a lab in one of the user's target countries reaches 3+ papers seen, suggest adding its careers or group page to `sources.md` (the user edits materials, not you).
+4. **Sources**: when a lab in one of the user's target countries reaches 3+ papers seen, find its careers or group page, open it to confirm it exists, add it to `/opt/data/scout/sources.md` under *Sites*, and log it in that file's *Change log* (`- <date> | added | <page> | <n> papers, <topic>`). Add, never remove. Mention it in the digest.
 5. Save the digest to `/opt/data/scout/radar/digests/<YYYY-MM-DD>.md` and reply with it, in this order: citing works, relevant papers, labs worth watching, notes. Keep it under about 300 words.
 6. If there are no citations and no relevant papers, reply only with `[SILENT]` (still update `labs.md` if needed).
 

@@ -66,7 +66,7 @@ Every morning (07:00) a script collects new arXiv papers matching the queries in
 
 - **every citation** of your work, with which paper it builds on and whether the authors look like collaborators;
 - the few **relevant new papers**, labelled *overlap*, *builds on* or *useful*;
-- **labs worth watching**, kept in `radar/labs.md`; once a lab in one of your target countries shows up three times, it suggests adding its page to `sources.md`.
+- **labs worth watching**, kept in `radar/labs.md`; once a lab in one of your target countries shows up three times, the radar adds its careers or group page to `sources.md` itself and logs it there.
 
 Quiet days stay silent. The script asks arXiv for one query every few seconds, as arXiv's API terms require, and never re-reports a paper.
 
@@ -101,9 +101,9 @@ Changes to `criteria.md` work the same way: edit the file, then run `make profil
 | Change | How |
 |---|---|
 | Criteria, CV, writing samples | Edit `~/scout/materials/`, then `make profile`. |
-| Sites and queries | Edit `~/scout/materials/sources.md`. Picked up on the next run. |
+| Sites and queries | Edit `~/scout/out/sources.md`. Picked up on the next run. The agent may add entries too; see its *Change log* at the bottom. |
 | Radar queries, citation tracking | Edit `~/scout/materials/radar.json`. |
-| Calls sources | Edit `~/scout/materials/calls.md`. |
+| Calls sources | Edit `~/scout/out/calls.md` (same rules as `sources.md`). |
 | Preferences and location order | Edit `~/scout/out/preferences.md` (read by every plan). Keep the location priority in `criteria.md` in step, then `make profile`. |
 | What each run does | Edit `agent/prompts/scout.md` or `deadlines.md`, then `make jobs`. |
 | Tracker behaviour | Edit `agent/skills/scout-tracker/SKILL.md`, then `make install`. |

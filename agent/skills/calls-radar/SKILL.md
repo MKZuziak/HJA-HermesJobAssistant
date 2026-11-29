@@ -1,7 +1,7 @@
 ---
 name: calls-radar
 description: "Weekly search for short stays and calls: visiting positions, short fellowships, summer schools, workshop calls, travel grants."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Job Assistant
 license: MIT
 platforms: [linux, macos, windows]
@@ -24,7 +24,7 @@ Finds the openings that are not job ads: visiting-researcher programmes, short f
 
 | Source | Path | Use |
 |---|---|---|
-| Call sources | `/opt/data/materials/calls.md` | Programme pages, venues and queries to check |
+| Call sources | `/opt/data/scout/calls.md` | Programme pages, venues and queries to check (you may add entries) |
 | Profile | scout-profile skill | Topics, eligibility, rubric |
 | Preferences | `/opt/data/scout/preferences.md` | Location order, exploration phase |
 | Labs watchlist | `/opt/data/scout/radar/labs.md` | Labs to check for visiting programmes (if present) |
@@ -44,7 +44,8 @@ Tag each item with one kind, written at the start of the tracker's Role column:
 4. Score with the scout-profile rubric, reading "role seniority" as *career value* (who you'd meet, output it can lead to) and adding weight for **exploration value**: a stay in a target country the user hasn't tried yet scores higher.
 5. Add every item scoring 60+ to the tracker with status `found` and its kind tag; deadlines then flow into the deadline reminders once the user says `apply`.
 6. For `[visit]` and `[short-fellowship]` items that need a host's invitation, say so explicitly and name the matching lab from `labs.md` if there is one.
-7. Reply with a short list, highest score first: score, kind, title, host/institution, country, dates or duration, deadline, funding, link. If nothing new scores 60+, reply only with `[SILENT]`.
+7. If you found a **recurring programme or venue page** that isn't in `calls.md` yet (one that will publish future calls), add it under the right heading and log it in *Change log* (`- <date> | added | <entry> | <why>`). Add, never remove.
+8. Reply with a short list, highest score first: score, kind, title, host/institution, country, dates or duration, deadline, funding, link. Mention any entries you added to `calls.md`. If nothing new scores 60+ and you added nothing, reply only with `[SILENT]`.
 
 ## Rules
 

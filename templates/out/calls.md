@@ -1,5 +1,5 @@
 # Calls radar sources
-<!-- Template: make init copies it to ~/scout/materials/calls.md. Adapt it to your field and target countries. -->
+<!-- Template: make init copies it to ~/scout/out/calls.md. You and the agent both maintain it: the agent may add entries (and logs each one below); only you remove or rewrite them. -->
 
 ## Programme pages
 - <national fellowship programmes for foreign researchers in your target countries, e.g. short-term postdoctoral or invitational fellowships>
@@ -14,3 +14,6 @@
 "short-term fellowship foreign researchers <country>"
 "summer school <your field> 2027"
 "travel grant <conference> 2027"
+
+## Change log
+<!-- The agent appends a line for every entry it adds: - YYYY-MM-DD | added | entry | why -->

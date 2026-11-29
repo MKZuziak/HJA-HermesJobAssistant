@@ -25,11 +25,16 @@ The agent reads **only `~/scout/materials/`**. The repo's `templates/` folder is
 - Your CV: `.tex` and/or `.pdf`. Subfolders are fine.
 - Past applications or cover letters (optional, recommended): the profile learns your writing style from them.
 - `criteria.md`: who you are, topics, roles, location priority, hard exclusions, scoring rubric and thresholds.
-- `sources.md`: the sites and search queries to check each run.
 - `guides/` (optional): CV and application guides the career advisor should follow.
-- `calls.md`: programme pages, venues and queries for the calls radar (visits, short fellowships, schools, travel grants).
 - `radar.json`: arXiv queries and categories for the research radar, and your OpenAlex author ID for citation tracking (find it by searching your name on openalex.org; it starts with `A`).
 - The *Mobility facts* section of `criteria.md`: facts visa rules use (citizenship, degrees, experience, languages). Leave out anything you prefer; the mobility check lists what's missing.
+
+Two lists live in `~/scout/out/` instead, because the agent helps maintain them:
+
+- `sources.md`: the sites and search queries the scout checks each run.
+- `calls.md`: programme pages, venues and queries for the calls radar (visits, short fellowships, schools, travel grants).
+
+The agent may **add** entries it has verified (e.g. a lab's careers page once the radar has seen it active), logging each one in the file's *Change log* and mentioning it in its report. It never removes or rewrites entries; that's yours to do. Everything in `materials/` stays read-only to it.
 
 Copying from another machine: `rsync -a ~/scout/materials/ <server>:~/scout/materials/`.
 

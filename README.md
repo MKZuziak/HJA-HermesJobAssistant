@@ -42,7 +42,7 @@ Requirements: Linux, Docker with the Compose plugin, a Telegram bot, free Brave 
 ```sh
 git clone https://github.com/MKZuziak/HJA-HermesJobAssistant.git ~/hja && cd ~/hja
 make init          # folders, templates, .env, secrets.env
-#   → add your CV to ~/scout/materials, edit criteria.md and sources.md, fill in secrets.env
+#   → add your CV and edit criteria.md in ~/scout/materials, edit ~/scout/out/sources.md, fill in secrets.env
 make build
 make wizard        # first-run wizard; answers in docs/setup.md
 make up
