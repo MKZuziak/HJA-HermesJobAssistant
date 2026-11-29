@@ -96,6 +96,23 @@ Everything the agent writes in your name (cover letters, application emails, rep
 
 Add samples and run `make voice` again at any time. Check the result in `~/.hermes/skills/hja/my-voice/SKILL.md`. The agent never copies sentences from the samples into drafts.
 
+## Proposals
+
+`make framework` reads `~/scout/materials/proposals/` and your CV and builds the `research-framework` skill: your programme in one paragraph, core research questions, research lines with the track record behind each, positioning, impact pathways, five-year agenda, framings for different funders, candid weak points, and consistency rules (terms, numbers, claims). Check it in `~/.hermes/skills/hja/research-framework/SKILL.md`; correct it in Telegram with *"framework: …"*.
+
+For a specific call, say `proposal <slug>` (or `proposal <link>`). Files go to `~/scout/out/drafts/<slug>/proposal/`:
+
+| File | Contents |
+|---|---|
+| `call.md` | Eligibility, evaluation criteria and weights, mandatory structure and limits, deadline, required letters, all with source links |
+| `fit.md` | Best research lines and framing for this call, a one-line pitch, fit per criterion, gaps with fixes, go / no-go |
+| `outline.md` | The call's structure with page budgets, claims and evidence per section, work packages and risks |
+| `draft.md` | The draft in your voice, with `[TODO: …]` markers for what only you can supply |
+| `review.md` | Scores per criterion as a strict evaluator would give them, the five worst weaknesses and fixes, compliance check |
+| `plan.md` | Timeline back from the deadline: host contact, letters, ethics, budget, final read |
+
+The agent stops after `fit.md` and waits for your go. `review proposal <slug>` reviews your own draft without rewriting it. When results or reviewer comments arrive, send *"evaluation <slug>: …"*: the lessons go into the framework, so the next proposal starts from them.
+
 ## Teaching it
 
 The model doesn't change. Hermes improves by writing things down, and scheduled runs start fresh, so **feedback only sticks once it is in a skill**:
@@ -112,6 +129,7 @@ Changes to `criteria.md` work the same way: edit the file, then run `make profil
 |---|---|
 | Criteria, CV | Edit `~/scout/materials/`, then `make profile`. |
 | Writing samples | Add to `~/scout/materials/samples/`, then `make voice`. |
+| Research proposals | Add to `~/scout/materials/proposals/`, then `make framework`. |
 | Sites and queries | Edit `~/scout/out/sources.md`. Picked up on the next run. The agent may add entries too; see its *Change log* at the bottom. |
 | Radar queries, citation tracking | Edit `~/scout/materials/radar.json`. |
 | Calls sources | Edit `~/scout/out/calls.md` (same rules as `sources.md`). |

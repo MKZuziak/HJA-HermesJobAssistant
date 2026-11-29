@@ -45,7 +45,7 @@ copy_new "$REPO/templates/materials" "$SCOUT_MATERIALS"
 copy_new "$REPO/templates/out" "$SCOUT_OUT"
 find "$SCOUT_MATERIALS" -type d -exec chmod 755 {} +
 find "$SCOUT_MATERIALS" -type f -exec chmod 644 {} +
-say "copied" "criteria.md, radar.json, guides/, samples/ → materials; sources.md, calls.md, applications.md, seen.md, preferences.md, debriefs.md → output"
+say "copied" "criteria.md, radar.json, guides/, samples/, proposals/ → materials; sources.md, calls.md, applications.md, seen.md, preferences.md, debriefs.md → output"
 
 echo "Config files"
 if [ ! -f "$REPO/.env" ]; then
