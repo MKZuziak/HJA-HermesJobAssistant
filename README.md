@@ -16,6 +16,7 @@ Built on [Hermes Agent](https://hermes-agent.nousresearch.com/) by Nous Research
 - **Verifies** every opportunity on its real page; anything it can't confirm is marked `unconfirmed`.
 - **Scores** each one (0–100) with your rubric, and drops your hard exclusions.
 - **Drafts** a cover letter in your own voice, plus a submission checklist, for matches scoring 75+. A `my-voice` skill, built from your writing samples (measured sentence length, openings, hedging, spelling variant, vocabulary), governs everything written in your name, and learns from your corrections.
+- **Builds proposals**: a `research-framework` skill distilled from your past proposals (research lines, track record, positioning, weak points) is adapted to each new call: the call's criteria and template, a fit analysis, an outline with page budgets, a draft, an evaluator-style review, and a timeline. Reviewer feedback you report is fed back into the framework.
 - **Tracks** everything in one table: found → drafting → planned → applied → interview / rejected / offer.
 - **Reminds** you of deadlines for applications you've said yes to (14, 7, 3, 1 days out).
 - **Advises**: a weekly market brief with sourced hiring and funding signals, CV tailoring notes for every application you pursue, and honest progress reviews on request.
