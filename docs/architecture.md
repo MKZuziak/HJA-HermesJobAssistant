@@ -18,6 +18,14 @@ flowchart LR
         MS["mail_sync.py"]
     end
 
+    subgraph SB["Container: sandbox (no secrets)"]
+        SH["Shell, Python, LaTeX,<br/>pandoc, file tools"]
+    end
+
+    AG -- "SSH: commands, code, files" --> SH
+    MAT --> SH
+    SH <--> OUT
+
     AGT -- "make install / make jobs" --> HD
     HD <--> GW
     GW --> AG
@@ -42,6 +50,7 @@ flowchart LR
 | **Cron jobs** | See *Schedule* below. Created and updated by name by `agent/scripts/jobs.sh`. Each run starts fresh; it knows only its prompt and its skills. Missed runs are caught up once when the container returns (`--catch-up on`). |
 | **Claude Code CLI** | Baked into the image. With the *Claude Subscription DirectSDK* plugin, model calls go through it, so runs use your Claude subscription rather than a separate API key. Any other provider works too: see [models.md](models.md). |
 | **Brave / Tavily** | Web search and page reading (`web.search_backend`, `web.extract_backend`). |
+| **Sandbox** | A second container (`sandbox/`) where the agent's shell commands, `execute_code` scripts and file reads and writes run, over SSH as the unprivileged `agent` user. Debian with Python, TeX Live (latexmk, pdflatex, xelatex, lualatex, biber), pandoc and poppler. It mounts only your materials (read-only) and the output folder, at the same paths as in the Hermes container, and holds no secrets. |
 | **Chromium** | Bundled with Hermes, for JavaScript-heavy pages such as Workday job portals. |
 | **`research_radar.py`** | Runs before each radar job: collects new arXiv papers for your queries and new works citing you from OpenAlex (free API key), and remembers what it already reported. |
 | **`mail_sync.py`** | Script-only job every 5 min: turns `out/outbox/*.md` files written by the agent into drafts in the mailbox's Drafts folder (IMAP `APPEND`). Attachments only from materials or drafts. |
@@ -70,6 +79,9 @@ Wall-clock times are in `HJA_TIMEZONE`.
 | `~/scout/materials` | `/opt/data/materials` (ro) | CV, past applications, `criteria.md`, `radar.json`, `guides/` | no |
 | `~/scout/out` | `/opt/data/scout` | `sources.md`, `calls.md` (you and the agent; the agent only adds, with a change log), `drafts/`, `briefs/`, `plans/`, `radar/`, `mobility/`, `outbox/`, `applications.md`, `debriefs.md`, `preferences.md`, `seen.md` | no |
 | `~/.hermes` | `/opt/data` | Hermes config, `.env` secrets, skills, memory, sessions, cron state, Claude login | no |
+| `~/.hermes/sandbox/id_ed25519` | `/opt/data/sandbox/` | Private key Hermes logs in to the sandbox with | no |
+| `~/.hja-sandbox/authorized_keys` | sandbox: `/etc/hja-ssh-auth` (ro) | Its public half | no |
+| volumes `sandbox-home`, `sandbox-hostkey` | sandbox: `/home/agent`, `/etc/hja-ssh/keys` | pip installs and caches; the sandbox's SSH host key | no |
 | repo `.env`, `secrets.env` | — | dashboard password, UID/GID, image tag; API keys before `make configure` | no (gitignored) |
 
 The image contains only software. Everything personal lives in those folders: it survives rebuilds and updates, and moving to another machine means copying them.
@@ -89,7 +101,8 @@ Hermes runs as **your** UID (`HERMES_UID`/`HERMES_GID`, set by `make init`), so 
 | Measure | What it protects against |
 |---|---|
 | No outbound actions: `SOUL.md`, the skills and the prompts forbid sending, submitting or paying, and no mail-sending credentials exist | The agent acting on your behalf |
-| Terminal and code-execution toolsets disabled on `cli`, `telegram` and `cron` (`make configure`) | Arbitrary command execution, e.g. after a prompt injection |
+| Shell, code execution and file tools run in a separate `sandbox` container over SSH: no Hermes `.env`, no Claude login, no mailbox password, only materials (read-only) and the output folder; no Linux capabilities, `no-new-privileges`, process and memory limits | A prompt-injected command reading or leaking your secrets, or touching Hermes itself |
+| Command approval (`approvals.mode smart`): an auxiliary model rates each command, dangerous ones are asked in Telegram and denied if unanswered; `approvals.cron_mode deny` blocks them in scheduled runs; Hermes' hardline blocklist always applies | Destructive or suspicious commands running without you |
 | Web pages, emails, abstracts and script output explicitly treated as data | Prompt injection through listings or alert emails |
 | Materials and repo assets mounted read-only; the agent may only *add* to the two source lists, with a change log | The agent altering your CV, criteria, prompts or its own rules; silent changes to what it searches |
 | No SMTP anywhere: the mailbox is IMAP-only, drafts are appended, nothing can send (a unit test checks no script imports `smtplib`) | The agent emailing anyone, e.g. after an injected instruction |

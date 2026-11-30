@@ -47,6 +47,21 @@ find "$SCOUT_MATERIALS" -type d -exec chmod 755 {} +
 find "$SCOUT_MATERIALS" -type f -exec chmod 644 {} +
 say "copied" "criteria.md, radar.json, guides/, samples/, proposals/ → materials; sources.md, calls.md, applications.md, seen.md, preferences.md, debriefs.md → output"
 
+echo "Sandbox key (Hermes logs in to the sandbox container with it)"
+SANDBOX_AUTH="${SANDBOX_AUTH:-$HOME/.hja-sandbox}"
+mkdir -p "$HERMES_DATA/sandbox" "$SANDBOX_AUTH"
+chmod 700 "$HERMES_DATA/sandbox"
+if [ ! -f "$HERMES_DATA/sandbox/id_ed25519" ]; then
+  ssh-keygen -q -t ed25519 -N '' -C hja-sandbox -f "$HERMES_DATA/sandbox/id_ed25519"
+  say "created" "$HERMES_DATA/sandbox/id_ed25519"
+else
+  say "kept" "$HERMES_DATA/sandbox/id_ed25519"
+fi
+cp "$HERMES_DATA/sandbox/id_ed25519.pub" "$SANDBOX_AUTH/authorized_keys"
+chmod 755 "$SANDBOX_AUTH"
+chmod 644 "$SANDBOX_AUTH/authorized_keys"
+say "public" "$SANDBOX_AUTH/authorized_keys"
+
 echo "Config files"
 if [ ! -f "$REPO/.env" ]; then
   sed -e "s/^DASH_PASS=.*/DASH_PASS=$(openssl rand -hex 16)/" \

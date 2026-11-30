@@ -6,7 +6,8 @@ Usage (from the host):  make configure
 1. Reads KEY=VALUE lines from stdin and upserts them into Hermes' .env
    (existing keys are updated in place, new ones appended, empty values skipped).
 2. Applies the settings this project relies on via `hermes config set`.
-3. Disables the terminal and code-execution toolsets on every surface the agent uses.
+3. Routes the terminal, code execution and file tools to the sandbox container over SSH,
+   with command approval on, and enables those toolsets on every surface the agent uses.
 """
 from __future__ import annotations
 
@@ -29,10 +30,22 @@ SETTINGS = [
     ("agent.gateway_notify_interval", "0", False),
     ("cron.wrap_response", "false", False),
     ("cron.catch_up_missed", "true", False),
+    # Sandbox: every shell command, execute_code script and file-tool call runs in the
+    # `sandbox` container (no secrets), reached over SSH with the key from make init.
+    ("terminal.backend", "ssh", False),
+    ("terminal.ssh_host", "sandbox", False),
+    ("terminal.ssh_user", "agent", False),
+    ("terminal.ssh_port", "2222", False),
+    ("terminal.ssh_key", "/opt/data/sandbox/id_ed25519", False),
+    ("terminal.cwd", "/opt/data/scout", False),
+    # Guards: an auxiliary model rates each command; dangerous ones are asked in Telegram
+    # (unanswered = denied), and never run unattended in cron jobs.
+    ("approvals.mode", "smart", False),
+    ("approvals.cron_mode", "deny", False),
 ]
 SEARCH = ("web.search_backend", "brave-free", "BRAVE_SEARCH_API_KEY")
 EXTRACT = ("web.extract_backend", "tavily", "TAVILY_API_KEY")
-DISABLED_TOOLSETS = ["terminal", "code_execution"]
+SANDBOXED_TOOLSETS = ["terminal", "code_execution"]
 PLATFORMS = ["cli", "telegram", "cron"]
 
 
@@ -103,10 +116,12 @@ def main() -> int:
         ok = hermes("config", "set", key, value, *(["--force"] if force else []))
         print(f"  {'✓' if ok else '✗'} {key} = {value}")
 
-    print("tools disabled:")
+    if not Path(HOME, "sandbox", "id_ed25519").is_file():
+        print("  ! no sandbox key at sandbox/id_ed25519: run make init on the host, then make configure")
+    print("tools enabled (in the sandbox):")
     for platform in PLATFORMS:
-        ok = hermes("tools", "disable", *DISABLED_TOOLSETS, "--platform", platform)
-        print(f"  {'✓' if ok else '✗'} {', '.join(DISABLED_TOOLSETS)} on {platform}")
+        ok = hermes("tools", "enable", *SANDBOXED_TOOLSETS, "--platform", platform)
+        print(f"  {'✓' if ok else '✗'} {', '.join(SANDBOXED_TOOLSETS)} on {platform}")
 
     print("Restart to apply: make restart")
     return 0

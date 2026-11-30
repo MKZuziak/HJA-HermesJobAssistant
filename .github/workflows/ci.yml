@@ -16,12 +16,17 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Shell scripts (shellcheck)
-        run: shellcheck scripts/*.sh agent/scripts/*.sh
+        run: shellcheck scripts/*.sh agent/scripts/*.sh sandbox/*.sh
 
       - name: Dockerfile (hadolint)
         uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: Dockerfile
+
+      - name: Sandbox Dockerfile (hadolint)
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: sandbox/Dockerfile
 
       - uses: actions/setup-python@v6
         with:

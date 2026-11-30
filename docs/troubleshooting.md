@@ -6,7 +6,9 @@
 | `HTTP 401: invalid x-api-key` | Hermes' built-in Anthropic provider has a missing or wrong key. | `make login` for the subscription route, or set a valid key with `hermes model`. |
 | `DDGS search error: No results found` | DuckDuckGo throttles scraped searches. | Set `BRAVE_SEARCH_API_KEY` in `secrets.env`, then `make configure && make restart`. |
 | `search-only backend` when reading a page | No page-reading provider. | Set `TAVILY_API_KEY`, then `make configure && make restart`. |
-| `execute_code … BLOCKED` in cron runs | Code execution still enabled. | `make configure && make restart`. |
+| `BLOCKED` / approval denied for a command in a cron run | Dangerous commands never run unattended (`approvals.cron_mode deny`). | Expected. Ask for it in Telegram instead and approve it there. |
+| `SSH connection failed` / terminal or file tools fail | Sandbox down, or the key missing. | `make ps` (is `hermes-sandbox` up?), `make sandbox-test`; if the key is missing, `make init && make configure && make down && make up`. |
+| Agent can't read or write files at all | File tools run in the sandbox too. | Same as above. |
 | A run ends with `KeyboardInterrupt` | The container restarted during the run. | `make run` again; avoid restarts while a run is in progress. |
 | Bot posts its intermediate steps | Display settings not applied. | `make configure && make restart`. |
 | Bot doesn't answer | Missing or wrong Telegram values. | Check `TELEGRAM_*` in `secrets.env` (`TELEGRAM_ALLOWED_USERS` is your numeric ID), `make configure && make restart`, then `make logs` and look for Telegram lines. |

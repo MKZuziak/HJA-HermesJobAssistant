@@ -14,10 +14,11 @@ services:
     volumes:
       # Hermes state: config, secrets, skills, memory, sessions, Claude login
       - ${HERMES_DATA:-${HOME}/.hermes}:/opt/data:Z
-      # Your documents: CV, criteria, sources (read-only for the agent)
-      - ${SCOUT_MATERIALS:-${HOME}/scout/materials}:/opt/data/materials:ro,Z
-      # Agent output: drafts, tracker, seen list
-      - ${SCOUT_OUT:-${HOME}/scout/out}:/opt/data/scout:Z
+      # Your documents: CV, criteria, sources (read-only for the agent).
+      # Lowercase z: shared with the sandbox container (SELinux label).
+      - ${SCOUT_MATERIALS:-${HOME}/scout/materials}:/opt/data/materials:ro,z
+      # Agent output: drafts, tracker, seen list (shared with the sandbox)
+      - ${SCOUT_OUT:-${HOME}/scout/out}:/opt/data/scout:z
       # This repo's agent assets: prompts, skills, SOUL.md, helper scripts (read-only)
       - ./agent:/opt/hja:ro,Z
     environment:
@@ -29,6 +30,38 @@ services:
       - HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=${DASH_PASS:?set DASH_PASS in .env (run make init)}
       - CLAUDE_CONFIG_DIR=/opt/data/claude
       - CLAUDE_SUBSCRIPTION_DIRECTSDK_CONFIG_DIR=/opt/data/claude
+    depends_on:
+      - sandbox
     deploy:
       resources:
         limits: { memory: 4G, cpus: "2.0" }
+
+  # The agent's shell, code execution and file tools run here, over SSH
+  # (terminal backend "ssh", set by make configure). No secrets inside: it sees
+  # only your materials (read-only) and the output folder, at the same paths.
+  sandbox:
+    build:
+      context: ./sandbox
+      args:
+        HERMES_UID: ${HERMES_UID:-10000}
+        HERMES_GID: ${HERMES_GID:-10000}
+    image: hja-sandbox:latest
+    container_name: hermes-sandbox
+    hostname: sandbox
+    restart: unless-stopped
+    volumes:
+      - ${SCOUT_MATERIALS:-${HOME}/scout/materials}:/opt/data/materials:ro,z
+      - ${SCOUT_OUT:-${HOME}/scout/out}:/opt/data/scout:z
+      # Public half of the key Hermes logs in with (created by make init)
+      - ${SANDBOX_AUTH:-${HOME}/.hja-sandbox}:/etc/hja-ssh-auth:ro,Z
+      - sandbox-hostkey:/etc/hja-ssh/keys       # stable host key across rebuilds
+      - sandbox-home:/home/agent                # pip --user installs, caches
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    deploy:
+      resources:
+        limits: { memory: 3G, cpus: "1.5", pids: 512 }
+
+volumes:
+  sandbox-hostkey:
+  sandbox-home:

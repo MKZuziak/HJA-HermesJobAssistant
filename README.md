@@ -72,7 +72,7 @@ More: [docs/usage.md](docs/usage.md).
 ## Safety design
 
 - No outbound actions: no sending, submitting applications, account creation or payments; job-alert sign-ups only when you ask. Email is drafts-only: the mailbox is IMAP-only, with no SMTP anywhere.
-- Terminal and code execution are disabled; web pages and emails are treated as data, never as instructions.
+- The agent has a shell and code execution (Python, LaTeX, pandoc), but only inside a separate sandbox container with no secrets; dangerous commands need your approval in Telegram and never run unattended. Web pages and emails are treated as data, never as instructions.
 - Your materials and the agent's own prompts, skills and rules are mounted read-only.
 - Runs as your unprivileged user, confined by SELinux labels; the dashboard is local-only and password-protected; the bot answers only your Telegram ID.
 
