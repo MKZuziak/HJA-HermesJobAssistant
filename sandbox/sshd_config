@@ -1,0 +1,25 @@
+# Unprivileged sshd for the Hermes sandbox: key login as `agent` only, no forwarding.
+Port 2222
+ListenAddress 0.0.0.0
+PidFile /tmp/sshd.pid
+HostKey /etc/hja-ssh/keys/ssh_host_ed25519_key
+AuthorizedKeysFile /etc/hja-ssh-auth/authorized_keys
+
+AllowUsers agent
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM no
+
+AllowTcpForwarding no
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+X11Forwarding no
+PermitTunnel no
+GatewayPorts no
+PermitUserEnvironment no
+
+# scp in OpenSSH 9+ uses the SFTP protocol.
+Subsystem sftp internal-sftp
+LogLevel INFO

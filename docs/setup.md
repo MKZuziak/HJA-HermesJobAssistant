@@ -55,7 +55,7 @@ make wizard
 make up
 ```
 
-Wizard answers: **Full setup**; model provider **skip** (step 5); terminal backend **local**; browser **local**; messaging **skip**. Tools and web backends are set in step 6, whatever you choose here.
+Wizard answers: **Full setup**; model provider **skip** (step 5); terminal backend **local** (step 6 switches it to the sandbox); browser **local**; messaging **skip**. Tools and web backends are set in step 6, whatever you choose here.
 
 ## 5. Model
 
@@ -79,7 +79,7 @@ which runs, in order:
 
 | Target | Does |
 |---|---|
-| `make configure` | Writes `secrets.env` into Hermes' `.env` (update-in-place), sets search/extract backends, quiet Telegram output, cron behaviour, and disables terminal and code execution |
+| `make configure` | Writes `secrets.env` into Hermes' `.env` (update-in-place), sets search/extract backends, quiet Telegram output, cron behaviour, routes the shell, code execution and file tools to the sandbox container with command approval on |
 | `make restart` | Loads the new settings |
 | `make install` | Installs the shipped skills, the helper scripts (`fetch_alerts.py`, `research_radar.py`, `style_stats.py`, mail scripts) and `SOUL.md` |
 | `make profile` | Has the agent build the `scout-profile` skill from your materials |

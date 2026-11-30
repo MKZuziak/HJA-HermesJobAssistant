@@ -11,7 +11,7 @@ COMPOSE := docker compose
 EXEC    := docker exec -u hermes hermes
 EXEC_IT := docker exec -it -u hermes hermes
 
-.PHONY: help init build up down restart ps logs shell wizard login configure install \
+.PHONY: help init build up down restart ps logs shell sandbox-shell sandbox-test wizard login configure install \
         profile voice framework jobs run brief strategy radar calls mobility status bootstrap backup update lint
 
 help: ## List targets
@@ -44,6 +44,14 @@ logs: ## Follow the logs (Ctrl-C stops following, not Hermes)
 
 shell: ## Open a shell inside the container
 	$(EXEC_IT) sh
+
+sandbox-shell: ## Open a shell in the agent's sandbox (what the agent's commands see)
+	docker exec -it hermes-sandbox bash
+
+sandbox-test: ## Check that Hermes can log in to the sandbox and compile LaTeX there
+	docker exec -u hermes hermes ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new \
+	  -i /opt/data/sandbox/id_ed25519 -p 2222 agent@sandbox \
+	  'id -un && cd /tmp && printf "%s\n" "\\documentclass{article}" "\\begin{document}ok\\end{document}" > t.tex && latexmk -pdf -quiet t.tex >/dev/null && ls -l t.pdf'
 
 # --- Setup -----------------------------------------------------------------
 
@@ -113,8 +121,9 @@ update: ## Pull the newest base image, rebuild and restart
 	$(COMPOSE) up -d
 
 lint: ## Run the same checks as CI (needs Docker)
-	docker run --rm -v "$(CURDIR):/mnt:ro,Z" -w /mnt koalaman/shellcheck:stable scripts/*.sh agent/scripts/*.sh
+	docker run --rm -v "$(CURDIR):/mnt:ro,Z" -w /mnt koalaman/shellcheck:stable scripts/*.sh agent/scripts/*.sh sandbox/*.sh
 	docker run --rm -i hadolint/hadolint < Dockerfile
+	docker run --rm -i hadolint/hadolint < sandbox/Dockerfile
 	python3 -m py_compile agent/scripts/*.py && rm -rf agent/scripts/__pycache__
 	python3 -m unittest discover -s tests && rm -rf tests/__pycache__
 	DASH_PASS=lint $(COMPOSE) --env-file .env.example config -q

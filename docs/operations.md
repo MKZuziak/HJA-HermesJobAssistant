@@ -13,6 +13,7 @@
 | Rebuild the research-framework skill | `make framework` |
 | Dashboard | http://localhost:9119, user `admin`, password `DASH_PASS` in `.env` |
 | Shell in the container | `make shell` |
+| Shell in the agent's sandbox / check it works | `make sandbox-shell` · `make sandbox-test` |
 | Stop / start | `make down` / `make up` |
 | Start on boot | `sudo systemctl enable docker` (the container has `restart: unless-stopped`) |
 | Update Hermes and Claude Code | `make update` |
