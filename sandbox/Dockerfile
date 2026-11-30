@@ -24,7 +24,7 @@ RUN apt-get update \
 ARG HERMES_UID=1000
 ARG HERMES_GID=1000
 RUN groupadd -g "${HERMES_GID}" agent \
- && useradd -m -u "${HERMES_UID}" -g agent -s /bin/bash agent \
+ && useradd -l -m -u "${HERMES_UID}" -g agent -s /bin/bash agent \
  && mkdir -p /run/sshd /etc/hja-ssh/keys /etc/hja-ssh-auth /opt/data/scout /opt/data/materials \
  && chown agent:agent /etc/hja-ssh/keys /opt/data/scout
 
