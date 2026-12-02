@@ -76,8 +76,8 @@ Wall-clock times are in `HJA_TIMEZONE`.
 | Host path | Container path | Contents | In git |
 |---|---|---|---|
 | repo `agent/` | `/opt/hja` (ro) | prompts, skills, `SOUL.md`, helper scripts | yes |
-| `~/scout/materials` | `/opt/data/materials` (ro) | CV, past applications, `criteria.md`, `radar.json`, `guides/` | no |
-| `~/scout/out` | `/opt/data/scout` | `sources.md`, `calls.md` (you and the agent; the agent only adds, with a change log), `drafts/`, `briefs/`, `plans/`, `radar/`, `mobility/`, `outbox/`, `applications.md`, `debriefs.md`, `preferences.md`, `seen.md` | no |
+| `~/scout/materials` | `/opt/data/materials` (ro) | CV, past applications, `criteria.md`, `radar.json`, `guides/`, `samples/`, `proposals/`, `papers/` (may be a git clone) | no |
+| `~/scout/out` | `/opt/data/scout` | `sources.md`, `calls.md` (you and the agent; the agent only adds, with a change log), `drafts/`, `briefs/`, `plans/`, `radar/`, `mobility/`, `outbox/`, `voice/`, `papers/` (extracted text, digests, manifest), `applications.md`, `debriefs.md`, `preferences.md`, `seen.md` | no |
 | `~/.hermes` | `/opt/data` | Hermes config, `.env` secrets, skills, memory, sessions, cron state, Claude login | no |
 | `~/.hermes/sandbox/id_ed25519` | `/opt/data/sandbox/` | Private key Hermes logs in to the sandbox with | no |
 | `~/.hja-sandbox/authorized_keys` | sandbox: `/etc/hja-ssh-auth` (ro) | Its public half | no |

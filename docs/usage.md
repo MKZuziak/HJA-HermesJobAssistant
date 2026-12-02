@@ -96,6 +96,19 @@ Everything the agent writes in your name (cover letters, application emails, rep
 
 Add samples and run `make voice` again at any time. Check the result in `~/.hermes/skills/hja/my-voice/SKILL.md`. The agent never copies sentences from the samples into drafts.
 
+## Your papers
+
+`make papers` gives the agent a content-level understanding of your papers:
+
+1. If `PAPERS_REPO` is set in `.env`, it clones the repository into `~/scout/materials/papers` (or pulls it). Otherwise put the papers there yourself.
+2. `paper_text.py` runs in the sandbox and extracts the full text (`pdftotext` for PDFs; LaTeX sources with their `\input` files inlined) into `~/scout/out/papers/text/`. Only new or changed papers are processed.
+3. For each of them, the agent reads the whole text and writes a digest to `~/scout/out/papers/digests/<paper>.md`: problem, setting and assumptions, method, evidence with numbers, contributions as demonstrated, limitations stated and not stated, open problems, techniques shown. Every claim names its section; nothing comes from the title.
+4. The agent builds the `research-knowledge` skill from all digests: demonstrated expertise and how deep it goes, toolbox, recurring assumptions, what the papers don't show, open problems, threads between papers, research directions, and rules for judging fit.
+
+The papers are treated as a selection: anything they don't cover is written as "not shown in these papers", never as a gap in what you know. Correct it in Telegram: *"knowledge: I have also worked with secure aggregation in production"* or *"knowledge: paper X is mostly my co-author's work"*. Fit scoring, the research and calls radars, proposals, strategy and career advice all use it, and the research framework is built on it.
+
+After adding or changing papers, run `make papers` again; unchanged papers are not re-read.
+
 ## Proposals
 
 `make framework` reads `~/scout/materials/proposals/` and your CV and builds the `research-framework` skill: your programme in one paragraph, core research questions, research lines with the track record behind each, positioning, impact pathways, five-year agenda, framings for different funders, candid weak points, and consistency rules (terms, numbers, claims). Check it in `~/.hermes/skills/hja/research-framework/SKILL.md`; correct it in Telegram with *"framework: …"*.
@@ -129,6 +142,7 @@ Changes to `criteria.md` work the same way: edit the file, then run `make profil
 |---|---|
 | Criteria, CV | Edit `~/scout/materials/`, then `make profile`. |
 | Writing samples | Add to `~/scout/materials/samples/`, then `make voice`. |
+| Papers | Add to `~/scout/materials/papers/` (or push to `PAPERS_REPO`), then `make papers`. |
 | Research proposals | Add to `~/scout/materials/proposals/`, then `make framework`. |
 | Sites and queries | Edit `~/scout/out/sources.md`. Picked up on the next run. The agent may add entries too; see its *Change log* at the bottom. |
 | Radar queries, citation tracking | Edit `~/scout/materials/radar.json`. |

@@ -2,6 +2,7 @@ Create (or, if it already exists, replace) a skill named research-framework in t
 
 Inputs:
 - My proposals and research statements: /opt/data/materials/proposals/ (all files, including PDFs and Word files; ignore README.md). Newer documents outweigh older ones where they disagree.
+- If it exists, the research-knowledge skill and the paper digests in /opt/data/scout/papers/digests/: what my papers actually show. Build the research lines and the track record from them (content, not titles).
 - My CV in /opt/data/materials/ (the only source of facts about my publications, positions, grants and skills) and the scout-profile skill.
 - If they exist: /opt/data/scout/radar/digests/ (latest 4) and /opt/data/scout/radar/labs.md, for how the field is moving.
 - If the skill already exists: keep its "User notes" and "Lessons from evaluations" sections exactly as they are.

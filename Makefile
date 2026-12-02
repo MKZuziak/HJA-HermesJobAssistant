@@ -10,9 +10,10 @@ SHELL := /bin/bash
 COMPOSE := docker compose
 EXEC    := docker exec -u hermes hermes
 EXEC_IT := docker exec -it -u hermes hermes
+PAPERS_DIR ?= $(or $(SCOUT_MATERIALS),$(HOME)/scout/materials)/papers
 
 .PHONY: help init build up down restart ps logs shell sandbox-shell sandbox-test wizard login configure install \
-        profile voice framework jobs run brief strategy radar calls mobility status bootstrap backup update lint
+        profile voice papers framework jobs run brief strategy radar calls mobility status bootstrap backup update lint
 
 help: ## List targets
 	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -78,13 +79,29 @@ voice: ## Measure your writing samples and (re)build the my-voice skill
 	docker exec -u hermes hermes head -20 /opt/data/scout/voice/stats.md
 	$(EXEC) hermes chat -Q --query-file /opt/hja/prompts/build-voice.md
 
+papers: ## Read your papers in full (digest each new or changed one) and rebuild research-knowledge
+	@if [ -n "$(PAPERS_REPO)" ]; then \
+	  if [ -d "$(PAPERS_DIR)/.git" ]; then git -C "$(PAPERS_DIR)" pull --ff-only; \
+	  elif [ -n "$$(ls -A "$(PAPERS_DIR)" 2>/dev/null)" ]; then \
+	    echo "$(PAPERS_DIR) has files but is not a git clone: move them away, then make papers"; exit 1; \
+	  else git clone "$(PAPERS_REPO)" "$(PAPERS_DIR)"; fi; \
+	fi
+	@set -e; pending=$$(docker exec -i hermes-sandbox python3 - < agent/scripts/paper_text.py); \
+	for slug in $$pending; do \
+	  echo "== digest: $$slug"; \
+	  sed "s|{{SLUG}}|$$slug|g" agent/prompts/digest-paper.md \
+	    | docker exec -i -u hermes hermes hermes chat -Q --query-file - || true; \
+	  docker exec -i hermes-sandbox python3 - --done "$$slug" < agent/scripts/paper_text.py || true; \
+	done
+	$(EXEC) hermes chat -Q --query-file /opt/hja/prompts/build-knowledge.md
+
 framework: ## Build the research-framework skill from your proposals
 	$(EXEC) hermes chat -Q --query-file /opt/hja/prompts/build-framework.md
 
 jobs: ## Create or update the scheduled jobs (idempotent)
 	docker exec -u hermes -e HJA_TIMEZONE="$(or $(HJA_TIMEZONE),UTC)" hermes sh /opt/hja/scripts/jobs.sh
 
-bootstrap: configure restart install profile voice framework jobs ## configure, restart, install, profile, voice, framework, jobs
+bootstrap: configure restart install profile voice papers framework jobs ## configure, restart, install, profile, voice, papers, framework, jobs
 
 # --- Operations ------------------------------------------------------------
 

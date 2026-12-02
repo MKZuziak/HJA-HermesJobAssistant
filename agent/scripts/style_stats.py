@@ -160,7 +160,7 @@ def collect() -> tuple[dict[str, str], list[str]]:
     texts: dict[str, str] = {}
     other: list[str] = []
     for path in sorted(root.rglob("*")):
-        if not path.is_file() or path.name in SKIP_NAMES or "guides" in path.parts:
+        if not path.is_file() or path.name in SKIP_NAMES or {"guides", "papers"} & set(path.parts):
             continue
         if any(part.lower().startswith("cv") for part in path.relative_to(MATERIALS).parts):
             continue  # a CV is not prose; it would skew the numbers
