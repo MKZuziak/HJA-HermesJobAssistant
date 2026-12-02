@@ -24,6 +24,7 @@ The agent reads **only `~/scout/materials/`**. The repo's `templates/` folder is
 
 - Your CV: `.tex` and/or `.pdf`. Subfolders are fine.
 - `samples/` (optional, recommended): 3 to 10 pieces you wrote yourself (cover letters, emails, research statements), about 3000 words in total. `make voice` builds your `my-voice` skill from them. If it is empty, other prose in materials is used instead (never the CV or criteria).
+- `papers/` (optional, recommended): your most important papers: PDFs, or LaTeX source folders (one folder per paper; figures inside are ignored). Or set `PAPERS_REPO` in `.env` to a git repository and `make papers` clones it here. `make papers` reads them in full and builds your `research-knowledge` skill.
 - `proposals/` (optional, recommended): your research proposals, fellowship research plans, research statements and any evaluations you received. `make framework` distils them into your `research-framework` skill.
 - `criteria.md`: who you are, topics, roles, location priority, hard exclusions, scoring rubric and thresholds.
 - `guides/` (optional): CV and application guides the career advisor should follow.
@@ -84,6 +85,7 @@ which runs, in order:
 | `make install` | Installs the shipped skills, the helper scripts (`fetch_alerts.py`, `research_radar.py`, `style_stats.py`, mail scripts) and `SOUL.md` |
 | `make profile` | Has the agent build the `scout-profile` skill from your materials |
 | `make voice` | Measures your writing samples (`style_stats.py` → `~/scout/out/voice/stats.md`) and has the agent build the `my-voice` skill |
+| `make papers` | Extracts the full text of your papers (in the sandbox), has the agent digest each new or changed one, then builds the `research-knowledge` skill |
 | `make framework` | Has the agent build the `research-framework` skill from your proposals |
 | `make jobs` | Creates (or updates) all scheduled jobs: `scout`, `deadlines`, `radar`, `calls`, `brief`, `strategy`, `mobility` |
 

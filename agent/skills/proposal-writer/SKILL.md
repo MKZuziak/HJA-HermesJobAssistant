@@ -1,14 +1,14 @@
 ---
 name: proposal-writer
 description: "Guide a new grant or fellowship proposal: read the call, map the research framework onto its criteria, outline, draft, review as an evaluator, and plan the timeline."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Job Assistant
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [Research, Proposals, Grants, Fellowships, Writing]
-    related_skills: [research-framework, my-voice, scout-profile, scout-tracker, calls-radar]
+    related_skills: [research-framework, research-knowledge, my-voice, scout-profile, scout-tracker, calls-radar]
 ---
 
 # Proposal Writer
@@ -27,6 +27,7 @@ Turns a call (a fellowship, grant or funded position that asks for a research pr
 | Source | Path | Use |
 |---|---|---|
 | Research framework | research-framework skill | The programme, research lines, track record, weak points, consistency rules |
+| Research knowledge | research-knowledge skill (if present) | What the user's papers actually show, what they don't, open problems; judge fit on content |; cite the digests as evidence |
 | Voice | my-voice skill (if present) | How the user writes |
 | Profile | scout-profile skill | Eligibility, constraints |
 | CV | `/opt/data/materials/` | The only source of facts about the user |

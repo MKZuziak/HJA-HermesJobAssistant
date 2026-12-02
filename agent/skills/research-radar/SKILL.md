@@ -1,14 +1,14 @@
 ---
 name: research-radar
 description: "Daily research radar: new papers in the user's field, citations of their work, and labs worth watching."
-version: 1.1.0
+version: 1.2.0
 author: Hermes Job Assistant
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [Research, Papers, Citations, arXiv, OpenAlex]
-    related_skills: [scout-profile, strategist]
+    related_skills: [scout-profile, strategist, research-knowledge]
 ---
 
 # Research Radar
@@ -26,6 +26,7 @@ Keeps the user aware of their research field: new work that overlaps theirs, who
 |---|---|---|
 | Script output | prompt | Candidates collected from arXiv and OpenAlex |
 | Profile | scout-profile skill | The user's topics and own papers |
+| Research knowledge | research-knowledge skill (if present) | What the user's papers actually show, what they don't, open problems; judge fit on content |
 | Radar config | `/opt/data/materials/radar.json` | Queries; read-only |
 | Preferences | `/opt/data/scout/preferences.md` | Location order (for labs) |
 | Watchlist | `/opt/data/scout/radar/labs.md` | Labs/PIs seen so far |
@@ -35,7 +36,7 @@ Keeps the user aware of their research field: new work that overlaps theirs, who
 
 ### Daily run
 1. **Citations**: every item under `CITING YOUR WORK` is reported. For each, say in one line which of the user's papers it likely builds on and whether the authors look like potential collaborators.
-2. **Relevance**: judge each `NEW PAPERS` item against the user's topics. Keep only clearly relevant ones (usually 0–5). For each: one line on why it matters, labelled **overlap** (close to the user's own work), **builds on** (extends a line the user works in), or **useful** (method or result the user could use).
+2. **Relevance**: judge each `NEW PAPERS` item against what the user's papers actually do (research-knowledge: methods, settings, open problems), not against title keywords; read the abstract, not just the title. Keep only clearly relevant ones (usually 0–5). For each: one line on why it matters, labelled **overlap** (close to the user's own work), **builds on** (extends a line the user works in), or **useful** (method or result the user could use).
 3. **Labs**: for kept papers and citing works, note the lab or PI and institution when stated in the paper or listing. Update `/opt/data/scout/radar/labs.md` (create it with the header below if missing): increment the count for known entries, add new ones. Never guess an affiliation; leave it blank if unknown.
    ```
    | Lab / PI | Institution | Country | Papers seen | Last seen | Why relevant |

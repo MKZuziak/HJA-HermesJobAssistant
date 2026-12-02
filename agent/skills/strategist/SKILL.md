@@ -1,14 +1,14 @@
 ---
 name: strategist
 description: "Monthly three-month career plan: which roles and places to target, safe/stretch mix, training, framed as a sequence of experiments."
-version: 1.1.0
+version: 1.2.0
 author: Hermes Job Assistant
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [Career, Strategy, Planning, Jobs, Research]
-    related_skills: [scout-profile, scout-tracker, career-advisor, research-framework]
+    related_skills: [scout-profile, scout-tracker, career-advisor, research-framework, research-knowledge]
 ---
 
 # Strategist
@@ -29,6 +29,7 @@ The user is in an **exploration phase**: they don't yet know where they want to 
 |---|---|---|
 | Profile | scout-profile skill | Who the user is, eligibility, constraints |
 | Research framework | research-framework skill (if present) | Research lines, five-year agenda, weak points to fix through the plan |
+| Research knowledge | research-knowledge skill (if present) | What the user's papers actually show, what they don't, open problems; judge fit on content |
 | Criteria | `/opt/data/materials/criteria.md` | Topics, roles, current location order, exclusions |
 | CV | `/opt/data/materials/` | Skills and gaps; the only source of facts about the user |
 | Preferences | `/opt/data/scout/preferences.md` | Axes, current leanings, dated reflections |
